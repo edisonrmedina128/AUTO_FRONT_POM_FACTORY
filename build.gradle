@@ -38,7 +38,7 @@ test {
     systemProperty 'app.base.url', System.getenv('APP_BASE_URL') ?: 'http://localhost:5173'
     systemProperty 'auth.api.base.url', System.getenv('AUTH_API_BASE_URL') ?: 'http://localhost:8080'
     systemProperty 'headless.mode', System.getenv('HEADLESS') ?: 'false'
-    systemProperty 'login.user.email', System.getenv('LOGIN_USER_EMAIL') ?: ''
+    systemProperty 'login.user.username', System.getenv('LOGIN_USERNAME') ?: ''
     systemProperty 'login.user.password', System.getenv('LOGIN_USER_PASSWORD') ?: ''
     systemProperty 'login.invalid.password', System.getenv('LOGIN_INVALID_PASSWORD') ?: ''
     testLogging {

@@ -21,4 +21,5 @@ public class WaiterLandingPage extends BasePage {
     public boolean hasMeseroNavigationOption() {
         return topNavigation.hasMeseroOption();
     }
+
 }

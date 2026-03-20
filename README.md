@@ -27,7 +27,7 @@ Rejected login is asserted with the visible `Credenciales inválidas` message wh
 ```bash
 export APP_BASE_URL=http://localhost:5173
 export AUTH_API_BASE_URL=http://localhost:8080
-export LOGIN_USER_EMAIL="operator@example.com"
+export LOGIN_USERNAME="workshop-waiter"
 export LOGIN_USER_PASSWORD="<valid-password>"
 export LOGIN_INVALID_PASSWORD="definitely-wrong-password"
 export BROWSER=chrome

@@ -9,7 +9,7 @@ public final class CredentialProvider {
     }
 
     public static Credentials loadFromEnvironment() {
-        String identifier = read("login.user.email", "LOGIN_USER_EMAIL");
+        String identifier = read("login.user.username", "LOGIN_USERNAME");
         String validPassword = read("login.user.password", "LOGIN_USER_PASSWORD");
         String configuredInvalidPassword = firstNonBlank(
                 System.getProperty("login.invalid.password"),
@@ -18,7 +18,7 @@ public final class CredentialProvider {
         String invalidPassword = firstNonBlank(configuredInvalidPassword, DEFAULT_INVALID_PASSWORD);
 
         if (identifier == null || identifier.isBlank()) {
-            throw new IllegalStateException("Missing required login identifier. Set LOGIN_USER_EMAIL or login.user.email before running the suite.");
+            throw new IllegalStateException("Missing required login identifier. Set LOGIN_USERNAME or login.user.username before running the suite.");
         }
         if (validPassword == null || validPassword.isBlank()) {
             throw new IllegalStateException("Missing required login password. Set LOGIN_USER_PASSWORD or login.user.password before running the suite.");
