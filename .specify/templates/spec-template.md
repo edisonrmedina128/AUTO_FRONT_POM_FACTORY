@@ -8,16 +8,16 @@
 ## User Scenarios & Testing *(mandatory)*
 
 <!--
-  IMPORTANT: User stories should be PRIORITIZED as user journeys ordered by importance.
-  Each user story/journey must be INDEPENDENTLY TESTABLE - meaning if you implement just ONE of them,
-  you should still have a viable MVP (Minimum Viable Product) that delivers value.
-  
-  Assign priorities (P1, P2, P3, etc.) to each story, where P1 is the most critical.
-  Think of each story as a standalone slice of functionality that can be:
-  - Developed independently
-  - Tested independently
-  - Deployed independently
-  - Demonstrated to users independently
+  IMPORTANT: User stories should be PRIORITIZED as user journeys ordered by
+  importance. Each user story/journey must be INDEPENDENTLY TESTABLE - meaning
+  if you implement just ONE of them, you should still have a viable MVP
+  (Minimum Viable Product) that delivers value.
+
+  For this UI automation project:
+  - Each story MUST define at least 2 acceptance scenarios
+  - Those scenarios MUST include at least 1 positive flow and 1 negative flow
+  - Scenario wording MUST stay at the business level
+  - Do NOT describe selectors, clicks, waits, DOM details, or Selenium mechanics
 -->
 
 ### User Story 1 - [Brief Title] (Priority: P1)
@@ -26,12 +26,15 @@
 
 **Why this priority**: [Explain the value and why it has this priority level]
 
-**Independent Test**: [Describe how this can be tested independently - e.g., "Can be fully tested by [specific action] and delivers [specific value]"]
+**Independent Test**: [Describe how this can be tested independently and what
+business value it proves]
 
 **Acceptance Scenarios**:
 
-1. **Given** [initial state], **When** [action], **Then** [expected outcome]
-2. **Given** [initial state], **When** [action], **Then** [expected outcome]
+1. **Given** [business context], **When** [business action], **Then** [expected
+   business outcome]
+2. **Given** [business context for failure], **When** [business action with an
+   invalid or blocked condition], **Then** [expected error or prevention outcome]
 
 ---
 
@@ -45,7 +48,10 @@
 
 **Acceptance Scenarios**:
 
-1. **Given** [initial state], **When** [action], **Then** [expected outcome]
+1. **Given** [business context], **When** [business action], **Then** [expected
+   business outcome]
+2. **Given** [negative context], **When** [business action], **Then** [expected
+   failure or validation outcome]
 
 ---
 
@@ -59,7 +65,10 @@
 
 **Acceptance Scenarios**:
 
-1. **Given** [initial state], **When** [action], **Then** [expected outcome]
+1. **Given** [business context], **When** [business action], **Then** [expected
+   business outcome]
+2. **Given** [negative context], **When** [business action], **Then** [expected
+   failure or validation outcome]
 
 ---
 
@@ -68,32 +77,52 @@
 ### Edge Cases
 
 <!--
-  ACTION REQUIRED: The content in this section represents placeholders.
-  Fill them out with the right edge cases.
+  ACTION REQUIRED: Capture edge cases that matter to business outcomes and test
+  determinism. Prefer cases involving invalid data, blocked user actions,
+  unavailable states, and environment-specific differences that must be handled
+  without brittle waits.
 -->
 
-- What happens when [boundary condition]?
-- How does system handle [error scenario]?
+- What happens when [required data is missing or invalid]?
+- How does the flow behave when [the UI blocks the intended action]?
+- What is the expected outcome when [environment-specific configuration differs]?
 
 ## Requirements *(mandatory)*
 
 <!--
-  ACTION REQUIRED: The content in this section represents placeholders.
-  Fill them out with the right functional requirements.
+  ACTION REQUIRED: Replace placeholders with concrete functional requirements.
+  Requirements must support business-readable scenarios and deterministic UI
+  automation.
 -->
 
 ### Functional Requirements
 
-- **FR-001**: System MUST [specific capability, e.g., "allow users to create accounts"]
-- **FR-002**: System MUST [specific capability, e.g., "validate email addresses"]  
-- **FR-003**: Users MUST be able to [key interaction, e.g., "reset their password"]
-- **FR-004**: System MUST [data requirement, e.g., "persist user preferences"]
-- **FR-005**: System MUST [behavior, e.g., "log all security events"]
+- **FR-001**: System MUST [deliver the business capability under test]
+- **FR-002**: System MUST expose outcomes that can be asserted explicitly from a
+  user perspective
+- **FR-003**: Users MUST be able to complete [primary journey] successfully
+- **FR-004**: System MUST prevent or explain [negative path / invalid action]
+- **FR-005**: System MUST support environment-based execution for the journey
 
 *Example of marking unclear requirements:*
 
-- **FR-006**: System MUST authenticate users via [NEEDS CLARIFICATION: auth method not specified - email/password, SSO, OAuth?]
-- **FR-007**: System MUST retain user data for [NEEDS CLARIFICATION: retention period not specified]
+- **FR-006**: System MUST support [NEEDS CLARIFICATION: browser or environment
+  matrix not specified]
+- **FR-007**: System MUST expose [NEEDS CLARIFICATION: stable automation hook or
+  observable confirmation not specified]
+
+### Automation Quality Constraints
+
+- **AQC-001**: Acceptance scenarios MUST remain business-readable and MUST NOT
+  reference locators, waits, or Selenium implementation details
+- **AQC-002**: Each user story MUST provide at least two independent scenarios,
+  including one positive and one negative flow
+- **AQC-003**: The automated journey MUST be executable deterministically without
+  dependence on prior scenario order
+- **AQC-004**: Environment-specific values MUST be configurable without code
+  changes
+- **AQC-005**: Expected outcomes MUST be assertable explicitly through
+  user-visible results or agreed stable hooks
 
 ### Key Entities *(include if feature involves data)*
 
@@ -104,12 +133,16 @@
 
 <!--
   ACTION REQUIRED: Define measurable success criteria.
-  These must be technology-agnostic and measurable.
+  These must be technology-agnostic, measurable, and compatible with stable UI
+  automation evidence.
 -->
 
 ### Measurable Outcomes
 
-- **SC-001**: [Measurable metric, e.g., "Users can complete account creation in under 2 minutes"]
-- **SC-002**: [Measurable metric, e.g., "System handles 1000 concurrent users without degradation"]
-- **SC-003**: [User satisfaction metric, e.g., "90% of users successfully complete primary task on first attempt"]
-- **SC-004**: [Business metric, e.g., "Reduce support tickets related to [X] by 50%"]
+- **SC-001**: Users can complete [primary journey] successfully in the supported
+  environment
+- **SC-002**: Users receive a clear and correct outcome for [negative flow]
+- **SC-003**: The automated scenarios for this feature can run independently and
+  repeatedly without order-dependent failures
+- **SC-004**: Test evidence clearly shows the executed positive and negative
+  outcomes for stakeholder review

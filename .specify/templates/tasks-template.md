@@ -6,11 +6,14 @@ description: "Task list template for feature implementation"
 # Tasks: [FEATURE NAME]
 
 **Input**: Design documents from `/specs/[###-feature-name]/`
-**Prerequisites**: plan.md (required), spec.md (required for user stories), research.md, data-model.md, contracts/
+**Prerequisites**: plan.md (required), spec.md (required for user stories),
+research.md, data-model.md, contracts/
 
-**Tests**: The examples below include test tasks. Tests are OPTIONAL - only include them if explicitly requested in the feature specification.
+**Tests**: Automated UI scenarios are REQUIRED. Every user story MUST include at
+least two independent scenarios with one positive and one negative flow.
 
-**Organization**: Tasks are grouped by user story to enable independent implementation and testing of each story.
+**Organization**: Tasks are grouped by user story to enable independent
+implementation and testing of each story.
 
 ## Format: `[ID] [P?] [Story] Description`
 
@@ -20,56 +23,78 @@ description: "Task list template for feature implementation"
 
 ## Path Conventions
 
-- **Single project**: `src/`, `tests/` at repository root
-- **Web app**: `backend/src/`, `frontend/src/`
-- **Mobile**: `api/src/`, `ios/src/` or `android/src/`
-- Paths shown below assume single project - adjust based on plan.md structure
+- **Gradle + Serenity UI automation suite**:
+  - `build.gradle[.kts]`, `gradle.properties`, `serenity.conf`
+  - `src/test/resources/features/**/*.feature`
+  - `src/test/java/**/runners/*.java`
+  - `src/test/java/**/stepdefinitions/*.java`
+  - `src/test/java/**/pages/*.java`
+  - `src/test/java/**/components/*.java`
+  - `src/test/java/**/questions/*.java`
+  - `src/test/java/**/tasks/*.java`
+  - `src/test/resources/data/**`
+- Adjust paths to the concrete package structure from plan.md
 
-<!-- 
+<!--
   ============================================================================
   IMPORTANT: The tasks below are SAMPLE TASKS for illustration purposes only.
-  
+
   The /speckit.tasks command MUST replace these with actual tasks based on:
   - User stories from spec.md (with their priorities P1, P2, P3...)
   - Feature requirements from plan.md
-  - Entities from data-model.md
-  - Endpoints from contracts/
-  
+  - Feature files, page objects, step definitions, data needs, and config needs
+
   Tasks MUST be organized by user story so each story can be:
   - Implemented independently
   - Tested independently
   - Delivered as an MVP increment
-  
+
+  Generated tasks MUST preserve the constitution:
+  - Business-readable Gherkin first
+  - Positive + negative scenario pair per story
+  - Stable selectors only
+  - No brittle waits
+  - Explicit assertions
+  - Environment-based configuration
+  - Serenity reporting evidence
+
   DO NOT keep these sample tasks in the generated tasks.md file.
   ============================================================================
 -->
 
 ## Phase 1: Setup (Shared Infrastructure)
 
-**Purpose**: Project initialization and basic structure
+**Purpose**: Project initialization and baseline automation structure
 
-- [ ] T001 Create project structure per implementation plan
-- [ ] T002 Initialize [language] project with [framework] dependencies
-- [ ] T003 [P] Configure linting and formatting tools
+- [ ] T001 Create or confirm Gradle + Serenity + Cucumber project structure
+- [ ] T002 Configure Serenity, WebDriver, and execution profiles in
+      `build.gradle[.kts]`, `gradle.properties`, and `serenity.conf`
+- [ ] T003 [P] Establish package structure for runners, step definitions, pages,
+      components, questions, and tasks
+- [ ] T004 [P] Create base environment configuration and test data directories in
+      `src/test/resources/`
 
 ---
 
 ## Phase 2: Foundational (Blocking Prerequisites)
 
-**Purpose**: Core infrastructure that MUST be complete before ANY user story can be implemented
+**Purpose**: Core automation infrastructure that MUST be complete before ANY
+user story can be implemented
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
-Examples of foundational tasks (adjust based on your project):
+- [ ] T005 Define selector strategy and stable locator conventions for the
+      affected pages/components
+- [ ] T006 [P] Implement shared driver/session/configuration utilities
+- [ ] T007 [P] Implement base page/component abstractions with clear
+      responsibilities and no hidden assertions
+- [ ] T008 Implement reporting hooks or conventions needed for actionable
+      Serenity evidence
+- [ ] T009 Setup environment configuration management for URLs, credentials,
+      browsers, and profiles
 
-- [ ] T004 Setup database schema and migrations framework
-- [ ] T005 [P] Implement authentication/authorization framework
-- [ ] T006 [P] Setup API routing and middleware structure
-- [ ] T007 Create base models/entities that all stories depend on
-- [ ] T008 Configure error handling and logging infrastructure
-- [ ] T009 Setup environment configuration management
-
-**Checkpoint**: Foundation ready - user story implementation can now begin in parallel
+**Checkpoint**: Foundation ready - user story implementation can now begin in
+parallel
 
 ---
 
@@ -79,23 +104,29 @@ Examples of foundational tasks (adjust based on your project):
 
 **Independent Test**: [How to verify this story works on its own]
 
-### Tests for User Story 1 (OPTIONAL - only if tests requested) ⚠️
+### Scenarios for User Story 1 (REQUIRED) ⚠️
 
-> **NOTE: Write these tests FIRST, ensure they FAIL before implementation**
-
-- [ ] T010 [P] [US1] Contract test for [endpoint] in tests/contract/test_[name].py
-- [ ] T011 [P] [US1] Integration test for [user journey] in tests/integration/test_[name].py
+- [ ] T010 [US1] Author business-readable positive and negative scenarios in
+      `src/test/resources/features/[feature].feature`
+- [ ] T011 [US1] Review scenarios for independence, determinism, and explicit
+      expected outcomes before implementation
 
 ### Implementation for User Story 1
 
-- [ ] T012 [P] [US1] Create [Entity1] model in src/models/[entity1].py
-- [ ] T013 [P] [US1] Create [Entity2] model in src/models/[entity2].py
-- [ ] T014 [US1] Implement [Service] in src/services/[service].py (depends on T012, T013)
-- [ ] T015 [US1] Implement [endpoint/feature] in src/[location]/[file].py
-- [ ] T016 [US1] Add validation and error handling
-- [ ] T017 [US1] Add logging for user story 1 operations
+- [ ] T012 [P] [US1] Create or update page objects/components in
+      `src/test/java/**/pages/` and `src/test/java/**/components/`
+- [ ] T013 [P] [US1] Implement reusable tasks/questions or interaction helpers in
+      `src/test/java/**/tasks/` or `src/test/java/**/questions/`
+- [ ] T014 [US1] Implement step definitions in
+      `src/test/java/**/stepdefinitions/`
+- [ ] T015 [US1] Add explicit assertions for both positive and negative outcomes
+- [ ] T016 [US1] Add or update runner configuration in
+      `src/test/java/**/runners/`
+- [ ] T017 [US1] Execute the story and review Serenity evidence for diagnostic
+      quality
 
-**Checkpoint**: At this point, User Story 1 should be fully functional and testable independently
+**Checkpoint**: At this point, User Story 1 should be fully functional and
+testable independently
 
 ---
 
@@ -105,19 +136,23 @@ Examples of foundational tasks (adjust based on your project):
 
 **Independent Test**: [How to verify this story works on its own]
 
-### Tests for User Story 2 (OPTIONAL - only if tests requested) ⚠️
+### Scenarios for User Story 2 (REQUIRED) ⚠️
 
-- [ ] T018 [P] [US2] Contract test for [endpoint] in tests/contract/test_[name].py
-- [ ] T019 [P] [US2] Integration test for [user journey] in tests/integration/test_[name].py
+- [ ] T018 [US2] Author business-readable positive and negative scenarios in
+      `src/test/resources/features/[feature].feature`
+- [ ] T019 [US2] Review selectors, waits, and assertions needed for deterministic
+      execution
 
 ### Implementation for User Story 2
 
-- [ ] T020 [P] [US2] Create [Entity] model in src/models/[entity].py
-- [ ] T021 [US2] Implement [Service] in src/services/[service].py
-- [ ] T022 [US2] Implement [endpoint/feature] in src/[location]/[file].py
-- [ ] T023 [US2] Integrate with User Story 1 components (if needed)
+- [ ] T020 [P] [US2] Create or update page objects/components for the story
+- [ ] T021 [P] [US2] Implement reusable tasks/questions or data helpers
+- [ ] T022 [US2] Implement step definitions
+- [ ] T023 [US2] Add explicit assertions and negative-path validation
+- [ ] T024 [US2] Execute the story and review Serenity evidence
 
-**Checkpoint**: At this point, User Stories 1 AND 2 should both work independently
+**Checkpoint**: At this point, User Stories 1 AND 2 should both work
+independently
 
 ---
 
@@ -127,16 +162,19 @@ Examples of foundational tasks (adjust based on your project):
 
 **Independent Test**: [How to verify this story works on its own]
 
-### Tests for User Story 3 (OPTIONAL - only if tests requested) ⚠️
+### Scenarios for User Story 3 (REQUIRED) ⚠️
 
-- [ ] T024 [P] [US3] Contract test for [endpoint] in tests/contract/test_[name].py
-- [ ] T025 [P] [US3] Integration test for [user journey] in tests/integration/test_[name].py
+- [ ] T025 [US3] Author business-readable positive and negative scenarios in
+      `src/test/resources/features/[feature].feature`
+- [ ] T026 [US3] Review scenario independence and configuration needs
 
 ### Implementation for User Story 3
 
-- [ ] T026 [P] [US3] Create [Entity] model in src/models/[entity].py
-- [ ] T027 [US3] Implement [Service] in src/services/[service].py
-- [ ] T028 [US3] Implement [endpoint/feature] in src/[location]/[file].py
+- [ ] T027 [P] [US3] Create or update page objects/components for the story
+- [ ] T028 [P] [US3] Implement reusable tasks/questions or data helpers
+- [ ] T029 [US3] Implement step definitions
+- [ ] T030 [US3] Add explicit assertions and negative-path validation
+- [ ] T031 [US3] Execute the story and review Serenity evidence
 
 **Checkpoint**: All user stories should now be independently functional
 
@@ -150,12 +188,12 @@ Examples of foundational tasks (adjust based on your project):
 
 **Purpose**: Improvements that affect multiple user stories
 
-- [ ] TXXX [P] Documentation updates in docs/
-- [ ] TXXX Code cleanup and refactoring
-- [ ] TXXX Performance optimization across all stories
-- [ ] TXXX [P] Additional unit tests (if requested) in tests/unit/
-- [ ] TXXX Security hardening
-- [ ] TXXX Run quickstart.md validation
+- [ ] TXXX [P] Consolidate duplicated selectors or page behaviors
+- [ ] TXXX Remove brittle waits and replace them with explicit synchronization
+- [ ] TXXX [P] Improve environment/profile configuration coverage
+- [ ] TXXX [P] Improve Serenity report quality or captured evidence
+- [ ] TXXX Documentation updates for feature coverage or execution guidance
+- [ ] TXXX Run full validation for impacted stories
 
 ---
 
@@ -164,7 +202,8 @@ Examples of foundational tasks (adjust based on your project):
 ### Phase Dependencies
 
 - **Setup (Phase 1)**: No dependencies - can start immediately
-- **Foundational (Phase 2)**: Depends on Setup completion - BLOCKS all user stories
+- **Foundational (Phase 2)**: Depends on Setup completion - BLOCKS all user
+  stories
 - **User Stories (Phase 3+)**: All depend on Foundational phase completion
   - User stories can then proceed in parallel (if staffed)
   - Or sequentially in priority order (P1 → P2 → P3)
@@ -172,25 +211,30 @@ Examples of foundational tasks (adjust based on your project):
 
 ### User Story Dependencies
 
-- **User Story 1 (P1)**: Can start after Foundational (Phase 2) - No dependencies on other stories
-- **User Story 2 (P2)**: Can start after Foundational (Phase 2) - May integrate with US1 but should be independently testable
-- **User Story 3 (P3)**: Can start after Foundational (Phase 2) - May integrate with US1/US2 but should be independently testable
+- **User Story 1 (P1)**: Can start after Foundational (Phase 2) - No
+  dependencies on other stories
+- **User Story 2 (P2)**: Can start after Foundational (Phase 2) - May reuse US1
+  assets but must remain independently testable
+- **User Story 3 (P3)**: Can start after Foundational (Phase 2) - May reuse
+  shared assets but must remain independently testable
 
 ### Within Each User Story
 
-- Tests (if included) MUST be written and FAIL before implementation
-- Models before services
-- Services before endpoints
-- Core implementation before integration
-- Story complete before moving to next priority
+- Business-readable Gherkin MUST be authored before implementation
+- Each story MUST include at least two scenarios: one positive and one negative
+- Page objects/components before or alongside step definitions
+- Assertions MUST be explicit and MUST validate business-visible outcomes
+- Configuration updates MUST remain externalized by environment/profile
+- Serenity evidence MUST be reviewed before declaring the story complete
 
 ### Parallel Opportunities
 
 - All Setup tasks marked [P] can run in parallel
 - All Foundational tasks marked [P] can run in parallel (within Phase 2)
-- Once Foundational phase completes, all user stories can start in parallel (if team capacity allows)
-- All tests for a user story marked [P] can run in parallel
-- Models within a story marked [P] can run in parallel
+- Once Foundational phase completes, all user stories can start in parallel (if
+  team capacity allows)
+- Page/component work and tasks/questions work within a story can run in
+  parallel when they touch different files
 - Different user stories can be worked on in parallel by different team members
 
 ---
@@ -198,13 +242,13 @@ Examples of foundational tasks (adjust based on your project):
 ## Parallel Example: User Story 1
 
 ```bash
-# Launch all tests for User Story 1 together (if tests requested):
-Task: "Contract test for [endpoint] in tests/contract/test_[name].py"
-Task: "Integration test for [user journey] in tests/integration/test_[name].py"
+# Launch page/component work in parallel:
+Task: "Create login page object in src/test/java/.../pages/LoginPage.java"
+Task: "Create reusable header component in src/test/java/.../components/Header.java"
 
-# Launch all models for User Story 1 together:
-Task: "Create [Entity1] model in src/models/[entity1].py"
-Task: "Create [Entity2] model in src/models/[entity2].py"
+# Launch reusable support work in parallel:
+Task: "Implement business task in src/test/java/.../tasks/SubmitLogin.java"
+Task: "Implement business question in src/test/java/.../questions/LoginErrorMessage.java"
 ```
 
 ---
@@ -216,15 +260,15 @@ Task: "Create [Entity2] model in src/models/[entity2].py"
 1. Complete Phase 1: Setup
 2. Complete Phase 2: Foundational (CRITICAL - blocks all stories)
 3. Complete Phase 3: User Story 1
-4. **STOP and VALIDATE**: Test User Story 1 independently
-5. Deploy/demo if ready
+4. **STOP and VALIDATE**: Run the positive and negative scenarios independently
+5. Review Serenity evidence before demo or merge
 
 ### Incremental Delivery
 
 1. Complete Setup + Foundational → Foundation ready
-2. Add User Story 1 → Test independently → Deploy/Demo (MVP!)
-3. Add User Story 2 → Test independently → Deploy/Demo
-4. Add User Story 3 → Test independently → Deploy/Demo
+2. Add User Story 1 → Validate independently → Review Serenity report
+3. Add User Story 2 → Validate independently → Review Serenity report
+4. Add User Story 3 → Validate independently → Review Serenity report
 5. Each story adds value without breaking previous stories
 
 ### Parallel Team Strategy
@@ -236,7 +280,7 @@ With multiple developers:
    - Developer A: User Story 1
    - Developer B: User Story 2
    - Developer C: User Story 3
-3. Stories complete and integrate independently
+3. Stories complete and validate independently before integration
 
 ---
 
@@ -244,8 +288,7 @@ With multiple developers:
 
 - [P] tasks = different files, no dependencies
 - [Story] label maps task to specific user story for traceability
-- Each user story should be independently completable and testable
-- Verify tests fail before implementing
-- Commit after each task or logical group
-- Stop at any checkpoint to validate story independently
-- Avoid: vague tasks, same file conflicts, cross-story dependencies that break independence
+- Each user story must be independently completable and testable
+- Prefer stable selectors owned by the application contract
+- Avoid fixed sleeps, hidden assertions, and hard-coded environment values
+- Use page objects for UI behavior and keep Gherkin at the business level

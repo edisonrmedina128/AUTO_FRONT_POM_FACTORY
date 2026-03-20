@@ -1,0 +1,57 @@
+plugins {
+    id 'java'
+    id 'idea'
+    id 'net.serenity-bdd.serenity-gradle-plugin' version '4.2.34'
+}
+
+group = 'com.sofka.foodtech'
+version = '1.0.0'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+ext {
+    serenityVersion = providers.gradleProperty('serenity.version').get()
+}
+
+dependencies {
+    testImplementation "net.serenity-bdd:serenity-core:${serenityVersion}"
+    testImplementation "net.serenity-bdd:serenity-junit:${serenityVersion}"
+    testImplementation "net.serenity-bdd:serenity-cucumber:${serenityVersion}"
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.assertj:assertj-core:3.27.3'
+    testRuntimeOnly 'ch.qos.logback:logback-classic:1.5.18'
+}
+
+test {
+    useJUnit()
+    systemProperty 'file.encoding', 'UTF-8'
+    systemProperty 'webdriver.driver', System.getenv('BROWSER') ?: 'chrome'
+    systemProperty 'webdriver.base.url', System.getenv('APP_BASE_URL') ?: 'http://localhost:5173'
+    systemProperty 'app.base.url', System.getenv('APP_BASE_URL') ?: 'http://localhost:5173'
+    systemProperty 'auth.api.base.url', System.getenv('AUTH_API_BASE_URL') ?: 'http://localhost:8080'
+    systemProperty 'headless.mode', System.getenv('HEADLESS') ?: 'false'
+    systemProperty 'login.user.email', System.getenv('LOGIN_USER_EMAIL') ?: ''
+    systemProperty 'login.user.password', System.getenv('LOGIN_USER_PASSWORD') ?: ''
+    systemProperty 'login.invalid.password', System.getenv('LOGIN_INVALID_PASSWORD') ?: ''
+    testLogging {
+        events 'PASSED', 'FAILED', 'SKIPPED'
+        exceptionFormat 'FULL'
+    }
+    finalizedBy aggregate
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+serenity {
+    reports = ['single-page-html']
+}

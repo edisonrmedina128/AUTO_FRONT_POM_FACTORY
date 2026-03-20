@@ -1,0 +1,15 @@
+.gradle/
+build/
+out/
+*.class
+*.jar
+*.log
+*.tmp
+*.swp
+.env*
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+serenity-reports/
+target/

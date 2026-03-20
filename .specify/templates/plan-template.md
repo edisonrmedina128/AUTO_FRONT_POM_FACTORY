@@ -3,11 +3,13 @@
 **Branch**: `[###-feature-name]` | **Date**: [DATE] | **Spec**: [link]
 **Input**: Feature specification from `/specs/[###-feature-name]/spec.md`
 
-**Note**: This template is filled in by the `/speckit.plan` command. See `.specify/templates/plan-template.md` for the execution workflow.
+**Note**: This template is filled in by the `/speckit.plan` command. See
+`.specify/templates/plan-template.md` for the execution workflow.
 
 ## Summary
 
-[Extract from feature spec: primary requirement + technical approach from research]
+[Extract from feature spec: primary requirement + technical approach from
+research]
 
 ## Technical Context
 
@@ -17,21 +19,38 @@
   the iteration process.
 -->
 
-**Language/Version**: [e.g., Python 3.11, Swift 5.9, Rust 1.75 or NEEDS CLARIFICATION]  
-**Primary Dependencies**: [e.g., FastAPI, UIKit, LLVM or NEEDS CLARIFICATION]  
-**Storage**: [if applicable, e.g., PostgreSQL, CoreData, files or N/A]  
-**Testing**: [e.g., pytest, XCTest, cargo test or NEEDS CLARIFICATION]  
-**Target Platform**: [e.g., Linux server, iOS 15+, WASM or NEEDS CLARIFICATION]
-**Project Type**: [e.g., library/cli/web-service/mobile-app/compiler/desktop-app or NEEDS CLARIFICATION]  
-**Performance Goals**: [domain-specific, e.g., 1000 req/s, 10k lines/sec, 60 fps or NEEDS CLARIFICATION]  
-**Constraints**: [domain-specific, e.g., <200ms p95, <100MB memory, offline-capable or NEEDS CLARIFICATION]  
-**Scale/Scope**: [domain-specific, e.g., 10k users, 1M LOC, 50 screens or NEEDS CLARIFICATION]
+**Language/Version**: [e.g., Java 17 or NEEDS CLARIFICATION]  
+**Primary Dependencies**: [e.g., Gradle, Serenity BDD, Cucumber, Selenium
+WebDriver or NEEDS CLARIFICATION]  
+**Storage**: [e.g., N/A, fixture files, external test data service]  
+**Testing**: [e.g., Serenity + Cucumber executed by Gradle]  
+**Target Platform**: [e.g., Chrome on Linux CI, local developer browsers]  
+**Project Type**: [e.g., UI automation suite]  
+**Performance Goals**: [e.g., deterministic execution, actionable Serenity
+reports]  
+**Constraints**: [e.g., no brittle waits, stable selectors only, no
+implementation-coupled Gherkin]  
+**Scale/Scope**: [e.g., number of journeys, environments, browsers]
 
 ## Constitution Check
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+- Gherkin remains business-readable and avoids locators, DOM details, and
+  WebDriver mechanics.
+- Every automated capability defines at least two independent scenarios with one
+  positive flow and one negative flow.
+- Selector strategy prefers stable application-owned hooks and avoids
+  style/layout-driven locators.
+- Waiting strategy uses explicit condition-based synchronization; fixed sleeps
+  and timing assumptions are rejected.
+- Page Object / Page Factory responsibilities are clear, reusable, and free of
+  hidden assertions.
+- Assertions are explicit, business-visible, and placed where failures are easy
+  to diagnose.
+- URLs, credentials, browsers, and profiles are externalized by environment.
+- Serenity reporting requirements and validation evidence are included in the
+  plan.
 
 ## Project Structure
 
@@ -48,47 +67,32 @@ specs/[###-feature]/
 ```
 
 ### Source Code (repository root)
+
 <!--
   ACTION REQUIRED: Replace the placeholder tree below with the concrete layout
-  for this feature. Delete unused options and expand the chosen structure with
-  real paths (e.g., apps/admin, packages/something). The delivered plan must
-  not include Option labels.
+  for this feature. Keep only the paths used by the automation suite and extend
+  them with real packages and files from the plan.
 -->
 
 ```text
-# [REMOVE IF UNUSED] Option 1: Single project (DEFAULT)
+build.gradle[.kts]
+gradle.properties
+serenity.conf
 src/
-├── models/
-├── services/
-├── cli/
-└── lib/
-
-tests/
-├── contract/
-├── integration/
-└── unit/
-
-# [REMOVE IF UNUSED] Option 2: Web application (when "frontend" + "backend" detected)
-backend/
-├── src/
-│   ├── models/
-│   ├── services/
-│   └── api/
-└── tests/
-
-frontend/
-├── src/
-│   ├── components/
-│   ├── pages/
-│   └── services/
-└── tests/
-
-# [REMOVE IF UNUSED] Option 3: Mobile + API (when "iOS/Android" detected)
-api/
-└── [same as backend above]
-
-ios/ or android/
-└── [platform-specific structure: feature modules, UI flows, platform tests]
+└── test/
+    ├── java/
+    │   └── [package]/
+    │       ├── runners/
+    │       ├── stepdefinitions/
+    │       ├── pages/
+    │       ├── components/
+    │       ├── questions/
+    │       ├── tasks/
+    │       └── utils/
+    └── resources/
+        ├── features/
+        ├── data/
+        └── drivers/
 ```
 
 **Structure Decision**: [Document the selected structure and reference the real
@@ -100,5 +104,5 @@ directories captured above]
 
 | Violation | Why Needed | Simpler Alternative Rejected Because |
 |-----------|------------|-------------------------------------|
-| [e.g., 4th project] | [current need] | [why 3 projects insufficient] |
-| [e.g., Repository pattern] | [specific problem] | [why direct DB access insufficient] |
+| [e.g., temporary selector fallback] | [current need] | [why stable hook is not yet available] |
+| [e.g., environment-specific workaround] | [specific problem] | [why standard config path is insufficient] |
